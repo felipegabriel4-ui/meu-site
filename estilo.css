@@ -1,0 +1,153 @@
+/* ===== Variáveis (cores de blocos do Minecraft) ===== */
+:root {
+  --grama: #5fa93a;
+  --terra: #866043;
+  --pedra: #7f7f7f;
+  --ardosia: #232120;
+  --painel: #2f2c2a;
+  --texto: #f2efe8;
+  --diamante: #4fd6d0;
+  --redstone: #c23b2e;
+}
+
+body {
+  background: var(--ardosia);
+  color: var(--texto);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+h1, h2, h3, .logo {
+  font-family: "Press Start 2P", "Courier New", monospace;
+  line-height: 1.5;
+}
+h1 { font-size: 1.3rem; }
+h2 { font-size: 1rem; margin: 2.5rem 0 1.25rem; color: var(--grama); }
+h3 { font-size: .85rem; }
+
+/* ===== Navegação ===== */
+.nav-mc {
+  background: var(--painel);
+  border-top: 8px solid var(--grama);
+  border-bottom: 4px solid #000;
+}
+.logo { color: var(--texto); font-size: .8rem; text-decoration: none; }
+.nav-mc .nav-link { color: #cfcac0; padding: .6rem 1rem; }
+.nav-mc .nav-link:hover { color: #fff; background: var(--terra); }
+.nav-mc .nav-link.active { color: #fff; background: var(--grama); }
+
+/* ===== Hero + Creeper feito só com CSS (id) ===== */
+.hero { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center; padding: 2rem 0 1rem; }
+#creeper { order: -1; }
+#creeper {
+  position: relative; width: 160px; height: 160px;
+  background: var(--grama); border: 6px solid #3d6f22;
+  box-sizing: content-box;
+}
+#creeper::before {
+  content: ""; position: absolute; top: 0; left: 0; width: 20px; height: 20px;
+  box-shadow:
+    20px 20px #1b2a12, 40px 20px #1b2a12, 100px 20px #1b2a12, 120px 20px #1b2a12,
+    20px 40px #1b2a12, 40px 40px #1b2a12, 100px 40px #1b2a12, 120px 40px #1b2a12,
+    60px 60px #1b2a12, 80px 60px #1b2a12,
+    40px 80px #1b2a12, 60px 80px #1b2a12, 80px 80px #1b2a12, 100px 80px #1b2a12,
+    40px 100px #1b2a12, 60px 100px #1b2a12, 80px 100px #1b2a12, 100px 100px #1b2a12,
+    40px 120px #1b2a12, 100px 120px #1b2a12;
+}
+
+/* ===== CSS Grid: cards ===== */
+.grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.cartao {
+  background: var(--painel); padding: 1.25rem;
+  border: 4px solid #000; border-top-color: #4a4643; border-left-color: #4a4643;
+}
+.cartao:hover { border-color: var(--diamante); transform: translateY(-3px); }
+.cartao p { margin: .5rem 0 0; font-size: .95rem; }
+
+/* tipos de mob (classes) */
+.cartao.hostil  { border-bottom-color: var(--redstone); border-bottom-width: 8px; }
+.cartao.neutro  { border-bottom-color: #e0b13a; border-bottom-width: 8px; }
+.cartao.passivo { border-bottom-color: var(--grama); border-bottom-width: 8px; }
+.selo { display: inline-block; font-size: .75rem; padding: .1rem .5rem; background: #000; margin-bottom: .6rem; }
+.hostil .selo { color: #ff8a7d; } .neutro .selo { color: #f0cc6b; } .passivo .selo { color: #9be06f; }
+
+/* ===== Listas ===== */
+.lista-passos { counter-reset: passo; list-style: none; padding: 0; }
+.lista-passos li {
+  counter-increment: passo; position: relative;
+  padding: .6rem 1rem .6rem 3.2rem; margin-bottom: .4rem; background: var(--painel);
+}
+.lista-passos li::before {
+  content: counter(passo); position: absolute; left: 0; top: 0; bottom: 0; width: 2.4rem;
+  display: grid; place-items: center; background: var(--terra); font-family: "Press Start 2P", monospace; font-size: .75rem;
+}
+.lista-fatos li::marker { color: var(--grama); }
+.lista-fatos li:first-child { font-weight: 700; }
+
+/* ===== Tabela ===== */
+.tabela-mc { --bs-table-bg: var(--painel); --bs-table-striped-bg: #38342f; }
+.tabela-mc th { background: #000; color: var(--diamante); font-weight: 600; }
+.tabela-mc tbody tr:hover td { background: var(--terra); color: #fff; }
+.tabela-mc tbody tr:nth-child(even) td { background: #38342f; }
+.tabela-mc tbody tr:last-child td { border-bottom: 4px solid var(--grama); }
+
+/* ===== Formulário ===== */
+.form-mc { background: var(--painel); padding: 1.5rem; border: 4px solid #000; max-width: 640px; }
+.form-mc .form-control:focus, .form-mc .form-select:focus { border-color: var(--grama); box-shadow: 0 0 0 .25rem rgba(95,169,58,.35); }
+.form-mc .form-check-input:checked { background-color: var(--grama); border-color: var(--grama); }
+.form-mc .form-control:invalid:not(:placeholder-shown) { border-color: var(--redstone); }
+.btn-mc {
+  background: var(--grama); color: #0f1a09; border: 4px solid #000; border-radius: 0;
+  font-family: "Press Start 2P", monospace; font-size: .75rem; padding: .8rem 1.2rem;
+}
+.btn-mc:hover { background: #7bc653; color: #000; }
+.btn-mc:active { background: #3d6f22; color: #fff; }
+
+footer { margin-top: 4rem; padding: 1.5rem 0; background: #000; color: #9a958b; font-size: .85rem; text-align: center; border-top: 8px solid var(--terra); }
+.rodape-titulo { font-size: .75rem; margin: 0 0 1rem; color: var(--grama); }
+.rodape-equipe { list-style: none; padding: 0; margin: 0 0 1.25rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+.rodape-equipe li { background: var(--painel); padding: .6rem 1rem; border: 4px solid #000; border-top-color: #4a4643; border-left-color: #4a4643; }
+.rodape-equipe strong { display: block; color: var(--texto); }
+.rodape-equipe span { color: var(--diamante); font-size: .8rem; }
+.rodape-aviso { margin: 0; }
+
+/* ===== Responsivo (mesmos pontos de quebra do Bootstrap, mobile-first) =====
+   sm 576px | md 768px | lg 992px | xl 1200px | xxl 1400px */
+
+/* sm (>= 576px): celulares grandes / paisagem */
+@media (min-width: 576px) {
+  h1 { font-size: 1.8rem; }
+  h2 { font-size: 1.2rem; }
+  .form-mc { padding: 2rem; }
+}
+
+/* md (>= 768px): tablets */
+@media (min-width: 768px) {
+  h1 { font-size: 2rem; }
+  h3 { font-size: .9rem; }
+  .hero { padding: 3rem 0 1rem; }
+  .rodape-equipe { gap: 1.5rem; }
+}
+
+/* lg (>= 992px): notebooks */
+@media (min-width: 992px) {
+  .hero { grid-template-columns: 1fr 160px; }
+  #creeper { order: 0; }
+  .cartao { padding: 1.5rem; }
+}
+
+/* xl (>= 1200px): desktops */
+@media (min-width: 1200px) {
+  h1 { font-size: 2.3rem; }
+  h2 { font-size: 1.35rem; }
+  h3 { font-size: 1rem; }
+  .hero { gap: 3rem; padding: 4rem 0 2rem; }
+  .hero p { font-size: 1.15rem; }
+  .cartao p { font-size: 1rem; }
+}
+
+/* xxl (>= 1400px): telas grandes */
+@media (min-width: 1400px) {
+  body { font-size: 1.05rem; }
+  .grade { gap: 1.5rem; }
+}
